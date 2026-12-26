@@ -4,318 +4,152 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090817">
-<title>For Vani ❤️</title>
+<title>A Little Universe for Vani ❤️</title>
 <style>
+:root{--pink:#ffd5eb;--lilac:#d9b5ff;--gold:#f7dca8;--ink:#090817}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080817;color:#fff;font-family:Georgia,serif}
-#sky{position:fixed;inset:0;width:100%;height:100%;display:block}
-.top{position:fixed;top:16px;left:0;width:100%;text-align:center;pointer-events:none;text-shadow:0 0 22px #e88acb}
-.eyebrow{font:11px system-ui;letter-spacing:.28em;color:#e8c8f6}
-h1{font-size:clamp(22px,4.5vw,36px);font-weight:400;margin:7px 0;color:#ffe7f6}
-.music{position:fixed;top:15px;right:12px}
-button{border:1px solid #ffffff66;border-radius:30px;padding:10px 15px;background:#211832e8;color:#fff;font:13px system-ui;cursor:pointer}
-button:focus-visible{outline:2px solid #ffd5ee;outline-offset:3px}
-.name-wrap{position:fixed;left:0;right:0;bottom:94px;text-align:center;pointer-events:none}
-.name{font-size:clamp(44px,9vw,74px);font-style:italic;letter-spacing:.04em;color:#ffe3f5;text-shadow:0 0 8px #ff9bd8,0 0 24px #d66cff;opacity:0;transition:opacity 1.5s}
-.sub{font:10px system-ui;letter-spacing:.16em;color:#e9d8f5;margin-top:2px}
-.controls{position:fixed;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:9px;justify-content:center}
-.note{position:fixed;left:0;right:0;bottom:66px;text-align:center;font:11px system-ui;color:#e6d5f3;pointer-events:none;padding:0 12px}
+html,body{margin:0;min-height:100%;background:var(--ink);color:#fff;font-family:Georgia,serif}
+body{overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:28px 18px 30px}
+.topline{font:10px system-ui;letter-spacing:.34em;text-transform:uppercase;color:#d9c1eb;text-align:center;margin:9px 0 0}
+h1{font-weight:400;text-align:center;font-size:clamp(30px,6vw,58px);line-height:1.08;margin:16px 0 8px;color:#fff0fa;text-shadow:0 0 30px #db79bd66}
+.intro{font:13px/1.7 system-ui;color:#cbbbd9;text-align:center;max-width:460px;margin:0 auto}
+.stage{width:min(100%,790px);margin:26px auto 0;position:relative}
+.frame{position:relative;width:min(100%,490px);margin:0 auto;padding:12px;border:1px solid #e7c9f34d;border-radius:190px 190px 28px 28px;background:linear-gradient(145deg,#ffffff13,#ffffff03);box-shadow:0 20px 90px #bb64ba20,inset 0 0 35px #fff1}
+.frame:before{content:"";position:absolute;inset:7px;border:1px solid #fff2;border-radius:184px 184px 22px 22px;pointer-events:none}
+.photo-wrap{position:relative;overflow:hidden;border-radius:180px 180px 20px 20px;min-height:290px;aspect-ratio:4/4.65;background:radial-gradient(ellipse at 50% 40%,#59365e,#171126 70%)}
+#portraitView{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 34%;opacity:0;filter:saturate(.86) contrast(1.04);transition:opacity 2s ease}
+#threads{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none}
+.frame-glow{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 65%,#120c24aa)}
+.orbit{position:absolute;inset:-18px;border:1px solid #f6d6ff28;border-radius:200px 200px 35px 35px;transform:rotate(-4deg);pointer-events:none}
+.orbit:after{content:"✦";position:absolute;top:13%;right:8%;font-size:18px;color:var(--gold);text-shadow:0 0 18px var(--gold)}
+.name{font-size:clamp(48px,9vw,78px);font-style:italic;text-align:center;margin:18px 0 0;color:#ffe5f4;text-shadow:0 0 12px #ff9bd8,0 0 35px #ce77ff;opacity:0;transform:translateY(12px);transition:all 1.5s ease}
+.name.show{opacity:1;transform:translateY(0)}
+.caption{text-align:center;font:10px system-ui;letter-spacing:.25em;color:#d9c5e9;margin-top:4px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:24px 0 0}
+button{border:1px solid #f4d9f477;border-radius:99px;padding:13px 20px;background:#24172fbd;color:#fff;font:12px system-ui;letter-spacing:.04em;cursor:pointer;transition:transform .2s,background .2s,border-color .2s;backdrop-filter:blur(12px)}
+button:hover{transform:translateY(-2px);background:#50305b;border-color:#ffe2f6}
+button:focus-visible{outline:2px solid white;outline-offset:3px}
+.primary{background:linear-gradient(120deg,#a9578d,#7755a5);border-color:#fbd9f6aa;box-shadow:0 8px 30px #c35ca544}
+.message{width:min(100%,540px);margin:28px auto 0;padding:20px 22px;border:1px solid #f5d8ff29;border-radius:18px;background:#ffffff09;text-align:center;opacity:0;transform:translateY(12px);transition:all 1s ease}
+.message.show{opacity:1;transform:translateY(0)}
+.message .small{font:10px system-ui;letter-spacing:.24em;color:#d9b5ed;text-transform:uppercase}
+.message p{font-size:clamp(15px,2.4vw,18px);line-height:1.7;color:#f8eaf6;margin:12px 0 0}
+.footer{font:10px system-ui;letter-spacing:.2em;color:#a99ab9;text-align:center;margin:24px 0 0}
+.music{position:fixed;z-index:5;right:14px;top:14px}
+.music button{padding:10px 14px}
 #yt{position:fixed;width:1px;height:1px;left:-100px;top:-100px}
-@media(max-height:650px){
- .top{top:7px}.name-wrap{bottom:78px}.name{font-size:42px}
- .note{bottom:54px}.controls{bottom:7px}
-}
+#status{font:11px system-ui;color:#cbbbd9;text-align:center;min-height:18px;margin-top:12px}
+#heartsLayer{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.float-heart{position:absolute;bottom:-35px;animation:rise 4.8s ease-out forwards;filter:drop-shadow(0 0 8px #f7a8db)}
+@keyframes rise{to{transform:translate3d(var(--drift),-110vh,0) rotate(22deg);opacity:0}}
+@media(max-width:520px){main{padding:23px 14px 24px}.stage{margin-top:21px}.frame{width:min(100%,390px);padding:9px}.photo-wrap{min-height:270px}.actions{margin-top:18px}.message{margin-top:22px;padding:17px}.music{top:9px;right:8px}.music button{font-size:10px;padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<canvas id="sky" aria-label="Animated starry portrait"></canvas>
-<header class="top">
-  <div class="eyebrow">A LITTLE UNIVERSE, JUST FOR YOU</div>
-  <h1>For someone special ✨</h1>
-</header>
+<canvas id="sky"></canvas><div class="grain"></div><div id="heartsLayer"></div>
 <div class="music"><button id="musicBtn" type="button">♫ Play Heeriye</button></div>
-<div class="note" id="note">A little magic is being made for you…</div>
-<div class="name-wrap">
-  <div class="name" id="name">Vani</div>
-  <div class="sub">YOU MAKE MY WORLD MORE BEAUTIFUL</div>
-</div>
-<div class="controls">
-  <button id="replay" type="button">↻ Watch again</button>
-  <button id="hearts" type="button">♡ Send love</button>
-</div>
-<img id="portrait" src="assets/vani.jpg" alt="" hidden>
 <div id="yt"></div>
+<main>
+  <div class="topline">A little universe, made just for you</div>
+  <h1>Some people make<br>the stars shine brighter.</h1>
+  <p class="intro">And somehow, you make ordinary moments feel like magic.</p>
+
+  <section class="stage" aria-label="Vani's portrait reveal">
+    <div class="frame">
+      <div class="photo-wrap">
+        <img id="portraitView" src="assets/vani.jpg" alt="A portrait for Vani">
+        <canvas id="threads"></canvas>
+        <div class="frame-glow"></div>
+      </div>
+      <div class="orbit"></div>
+    </div>
+    <div class="name" id="name">Vani</div>
+    <div class="caption">MY FAVOURITE LITTLE CONSTELLATION ✦</div>
+  </section>
+
+  <div class="actions">
+    <button class="primary" id="reveal" type="button">✧ Reveal your surprise</button>
+    <button id="love" type="button">♡ Send a little love</button>
+    <button id="again" type="button">↻ Replay magic</button>
+  </div>
+  <div id="status" aria-live="polite">A tiny surprise is waiting for you…</div>
+
+  <section class="message" id="message">
+    <div class="small">A little note for you</div>
+    <p>In a sky full of stars, you will always be my favourite view. Thank you for making my world a little more beautiful. ❤️</p>
+  </section>
+  <div class="footer">MADE WITH A LITTLE MAGIC & A LOT OF LOVE</div>
+</main>
 <script>
-(() => {
-  'use strict';
-
-  const canvas = document.getElementById('sky');
-  const ctx = canvas.getContext('2d');
-  const photo = document.getElementById('portrait');
-  const note = document.getElementById('note');
-  const name = document.getElementById('name');
-  const musicBtn = document.getElementById('musicBtn');
-
-  let width = 0, height = 0, stars = [], clouds = [], threads = [], hearts = [];
-  let photoReady = false, animationStart = performance.now(), lastFrame = 0;
-  let player = null, playerReady = false, musicPlaying = false;
-
-  const random = (min, max) => min + Math.random() * (max - min);
-  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-
-  function portraitBox() {
-    const maxWidth = Math.min(width * 0.70, 390);
-    const maxHeight = height * 0.53;
-    const ratio = photo.naturalWidth / photo.naturalHeight;
-    let w = maxWidth, h = w / ratio;
-    if (h > maxHeight) { h = maxHeight; w = h * ratio; }
-    return { x: (width - w) / 2, y: Math.max(95, (height - h) * 0.37), w, h };
-  }
-
-  function buildThreads() {
-    if (!photo.naturalWidth || !width || !height) return;
-    const box = portraitBox();
-    const sampleWidth = 112;
-    const sampleHeight = Math.max(1, Math.round(sampleWidth * photo.naturalHeight / photo.naturalWidth));
-    const sample = document.createElement('canvas');
-    sample.width = sampleWidth;
-    sample.height = sampleHeight;
-    const sampleCtx = sample.getContext('2d', { willReadFrequently: true });
-    sampleCtx.drawImage(photo, 0, 0, sampleWidth, sampleHeight);
-
-    let pixels;
-    try {
-      pixels = sampleCtx.getImageData(0, 0, sampleWidth, sampleHeight).data;
-    } catch (error) {
-      note.textContent = 'Could not process the portrait image.';
-      return;
-    }
-
-    const points = [];
-    for (let y = 2; y < sampleHeight - 2; y += 2) {
-      for (let x = 2; x < sampleWidth - 2; x += 2) {
-        const i = (y * sampleWidth + x) * 4;
-        const lum = (pixels[i] + pixels[i + 1] + pixels[i + 2]) / 3;
-        const left = (pixels[i - 4] + pixels[i - 3] + pixels[i - 2]) / 3;
-        const aboveIndex = ((y - 1) * sampleWidth + x) * 4;
-        const above = (pixels[aboveIndex] + pixels[aboveIndex + 1] + pixels[aboveIndex + 2]) / 3;
-        const edge = Math.abs(lum - left) + Math.abs(lum - above);
-        if (edge > 15 || lum < 155) {
-          points.push({
-            x: box.x + (x / sampleWidth) * box.w,
-            y: box.y + (y / sampleHeight) * box.h
-          });
-        }
-      }
-    }
-
-    threads = [];
-    if (!points.length) { photoReady = false; return; }
-    const count = Math.min(900, Math.max(280, points.length * 2));
-    for (let i = 0; i < count; i++) {
-      const point = points[Math.floor(Math.random() * points.length)];
-      const angle = random(-1.15, 1.15);
-      const length = random(4, 16);
-      threads.push({
-        x: point.x, y: point.y,
-        dx: Math.cos(angle) * length,
-        dy: Math.sin(angle) * length,
-        delay: random(0, 4.2),
-        hue: random(285, 350),
-        alpha: random(0.35, 0.8)
-      });
-    }
-    photoReady = true;
-  }
-
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    stars = Array.from({ length: 90 }, () => ({
-      x: Math.random() * width, y: Math.random() * height,
-      radius: random(0.5, 1.5), phase: random(0, 7)
-    }));
-    clouds = Array.from({ length: 6 }, (_, i) => ({
-      x: i * width / 5, y: height * 0.78 + random(-15, 25),
-      w: random(120, 220), h: random(18, 34), speed: random(0.04, 0.11)
-    }));
-    if (photo.complete && photo.naturalWidth) buildThreads();
-  }
-
-  photo.addEventListener('load', buildThreads);
-  photo.addEventListener('error', () => {
-    note.textContent = 'Photo not found. Check that assets/vani.jpg exists.';
-  });
-
-  function drawBackground(time) {
-    const gradient = ctx.createLinearGradient(0, 0, 0, height);
-    gradient.addColorStop(0, '#070817');
-    gradient.addColorStop(0.56, '#15102e');
-    gradient.addColorStop(1, '#342047');
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, width, height);
-
-    const glow = ctx.createRadialGradient(width * 0.5, height * 0.48, 5, width * 0.5, height * 0.48, Math.max(width, height) * 0.58);
-    glow.addColorStop(0, 'rgba(195,92,170,.18)');
-    glow.addColorStop(1, 'rgba(8,8,23,0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, width, height);
-
-    for (const star of stars) {
-      ctx.globalAlpha = 0.35 + 0.5 * (0.5 + 0.5 * Math.sin(time * 0.001 + star.phase));
-      ctx.fillStyle = '#fff1fa';
-      ctx.beginPath();
-      ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  function drawCloud(cloud) {
-    ctx.save();
-    ctx.globalAlpha = 0.22;
-    ctx.fillStyle = '#b6a2d2';
-    ctx.beginPath();
-    ctx.ellipse(cloud.x, cloud.y, cloud.w * 0.5, cloud.h * 0.5, 0, 0, Math.PI * 2);
-    ctx.ellipse(cloud.x - cloud.w * 0.2, cloud.y - cloud.h * 0.16, cloud.w * 0.28, cloud.h * 0.55, 0, 0, Math.PI * 2);
-    ctx.ellipse(cloud.x + cloud.w * 0.17, cloud.y - cloud.h * 0.18, cloud.w * 0.3, cloud.h * 0.6, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-    cloud.x -= cloud.speed;
-    if (cloud.x < -cloud.w) cloud.x = width + cloud.w;
-  }
-
-  function drawPortrait(time) {
-    if (!photoReady) return;
-    const elapsed = (time - animationStart) / 1000;
-    const progress = clamp(elapsed / 8, 0, 1);
-    const box = portraitBox();
-
-    // Low-opacity source photo keeps facial features recognizable.
-    ctx.save();
-    ctx.globalAlpha = 0.30;
-    ctx.shadowColor = 'rgba(255,150,220,.35)';
-    ctx.shadowBlur = 18;
-    ctx.drawImage(photo, box.x, box.y, box.w, box.h);
-    ctx.restore();
-
-    // Draw a limited number of colourful thread strokes for smooth performance.
-    ctx.save();
-    ctx.globalCompositeOperation = 'screen';
-    for (const thread of threads) {
-      const reveal = clamp((progress * 6.5 - thread.delay) / 1.35, 0, 1);
-      if (reveal <= 0) continue;
-      ctx.globalAlpha = thread.alpha * reveal * 0.78;
-      ctx.strokeStyle = `hsl(${thread.hue} 95% 78%)`;
-      ctx.lineWidth = 0.85;
-      ctx.beginPath();
-      ctx.moveTo(thread.x, thread.y);
-      ctx.quadraticCurveTo(
-        thread.x + thread.dx * 0.5 - 2,
-        thread.y + thread.dy * 0.5 + 2,
-        thread.x + thread.dx * reveal,
-        thread.y + thread.dy * reveal
-      );
-      ctx.stroke();
-    }
-    ctx.restore();
-
-    if (progress >= 0.9) {
-      name.style.opacity = '1';
-      note.textContent = 'Made of stardust, colour and a little love ❤️';
-    } else {
-      note.textContent = 'Watch your portrait appear, one glowing thread at a time…';
-    }
-  }
-
-  function animate(time) {
-    requestAnimationFrame(animate);
-    if (time - lastFrame < 33) return; // cap near 30 FPS
-    lastFrame = time;
-    drawBackground(time);
-    clouds.forEach(drawCloud);
-    ctx.save();
-    ctx.globalAlpha = 0.8;
-    ctx.fillStyle = '#ffe1f3';
-    ctx.font = '24px Georgia';
-    ctx.fillText('♡', width * (0.12 + ((time * 0.00012) % 1) * 0.76), height * 0.29 + Math.sin(time * 0.001) * height * 0.07);
-    ctx.restore();
-    drawPortrait(time);
-
-    for (const heart of hearts) {
-      heart.y -= heart.speed;
-      heart.x += Math.sin(time * 0.002 + heart.phase) * 0.25;
-      heart.life -= 0.009;
-      ctx.globalAlpha = Math.max(0, heart.life);
-      ctx.fillStyle = heart.colour;
-      ctx.font = `${heart.size}px Georgia`;
-      ctx.fillText('♥', heart.x, heart.y);
-    }
-    hearts = hearts.filter(heart => heart.life > 0);
-    ctx.globalAlpha = 1;
-  }
-
-  document.getElementById('replay').addEventListener('click', () => {
-    animationStart = performance.now();
-    name.style.opacity = '0';
-  });
-
-  document.getElementById('hearts').addEventListener('click', () => {
-    for (let i = 0; i < 22; i++) {
-      hearts.push({
-        x: random(width * 0.25, width * 0.75),
-        y: height * 0.72,
-        speed: random(0.6, 1.4),
-        phase: random(0, 7),
-        life: 1,
-        size: random(13, 24),
-        colour: ['#ff9ecf', '#ffd6ec', '#d9b4ff'][Math.floor(Math.random() * 3)]
-      });
-    }
-  });
-
-  function setMusicButton(isPlaying) {
-    musicPlaying = isPlaying;
-    musicBtn.textContent = isPlaying ? 'Ⅱ Pause Heeriye' : '♫ Play Heeriye';
-  }
-
-  musicBtn.addEventListener('click', () => {
-    if (!playerReady || !player) {
-      note.textContent = 'Music player is loading. Please try again in a moment.';
-      return;
-    }
-    if (musicPlaying) player.pauseVideo();
-    else player.playVideo();
-  });
-
-  // YouTube IFrame API reports the real playback state to keep the button accurate.
-  window.onYouTubeIframeAPIReady = function () {
-    player = new YT.Player('yt', {
-      videoId: 'RLzC55ai0eo',
-      playerVars: { playsinline: 1, rel: 0 },
-      events: {
-        onReady: () => { playerReady = true; },
-        onStateChange: event => {
-          if (event.data === YT.PlayerState.PLAYING) setMusicButton(true);
-          if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) setMusicButton(false);
-        },
-        onError: () => { note.textContent = 'Heeriye could not load here. Try opening YouTube.'; }
-      }
-    });
-  };
-
-  const apiScript = document.createElement('script');
-  apiScript.src = 'https://www.youtube.com/iframe_api';
-  document.head.appendChild(apiScript);
-
-  window.addEventListener('resize', resize);
-  resize();
-  if (photo.complete && photo.naturalWidth) buildThreads();
-  requestAnimationFrame(animate);
+(()=>{
+'use strict';
+const sky=document.getElementById('sky'),sctx=sky.getContext('2d');
+const canvas=document.getElementById('threads'),ctx=canvas.getContext('2d');
+const img=document.getElementById('portraitView'),name=document.getElementById('name');
+const message=document.getElementById('message'),status=document.getElementById('status');
+let w=0,h=0,dpr=1,stars=[],threads=[],revealed=false,raf=0,started=0,last=0;
+const rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function size(){
+ dpr=Math.min(devicePixelRatio||1,1.25);w=innerWidth;h=innerHeight;
+ sky.width=Math.round(w*dpr);sky.height=Math.round(h*dpr);sctx.setTransform(dpr,0,0,dpr,0,0);
+ const box=canvas.getBoundingClientRect();canvas.width=Math.round(box.width*dpr);canvas.height=Math.round(box.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ stars=Array.from({length:75},()=>({x:Math.random()*w,y:Math.random()*h,r:rand(.5,1.4),p:rand(0,7)}));
+ if(img.complete&&img.naturalWidth)buildThreads();
+}
+function buildThreads(){
+ const r=canvas.getBoundingClientRect(),sw=100,sh=Math.max(1,Math.round(sw*img.naturalHeight/img.naturalWidth));
+ const c=document.createElement('canvas');c.width=sw;c.height=sh;
+ const q=c.getContext('2d',{willReadFrequently:true});q.drawImage(img,0,0,sw,sh);
+ let px;try{px=q.getImageData(0,0,sw,sh).data}catch(e){status.textContent='Could not process portrait image.';return}
+ const pts=[];
+ for(let y=2;y<sh-2;y+=2)for(let x=2;x<sw-2;x+=2){
+  const i=(y*sw+x)*4,lum=(px[i]+px[i+1]+px[i+2])/3;
+  const li=i-4,ui=i-sw*4;
+  const left=(px[li]+px[li+1]+px[li+2])/3,up=(px[ui]+px[ui+1]+px[ui+2])/3;
+  if(Math.abs(lum-left)+Math.abs(lum-up)>14||lum<150)pts.push({x:x/sw*r.width,y:y/sh*r.height});
+ }
+ threads=[];
+ if(!pts.length)return;
+ const n=Math.min(760,Math.max(300,pts.length*2));
+ for(let i=0;i<n;i++){const p=pts[Math.floor(Math.random()*pts.length)],a=rand(-1.1,1.1),l=rand(4,14);threads.push({x:p.x,y:p.y,dx:Math.cos(a)*l,dy:Math.sin(a)*l,delay:rand(0,3.8),h:rand(285,350),a:rand(.3,.8)})}
+}
+img.addEventListener('load',()=>{size();status.textContent='Portrait loaded. Ready for the reveal. ✨'});
+img.addEventListener('error',()=>{status.textContent='Portrait missing: check assets/vani.jpg in your repository.'});
+function drawSky(t){
+ const g=sctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#080817');g.addColorStop(.55,'#17112e');g.addColorStop(1,'#392348');
+ sctx.fillStyle=g;sctx.fillRect(0,0,w,h);
+ const glow=sctx.createRadialGradient(w*.5,h*.42,2,w*.5,h*.42,Math.max(w,h)*.62);glow.addColorStop(0,'#b85a9b2a');glow.addColorStop(1,'#08081700');sctx.fillStyle=glow;sctx.fillRect(0,0,w,h);
+ for(const a of stars){sctx.globalAlpha=.25+.65*(.5+.5*Math.sin(t*.001+a.p));sctx.fillStyle='#fff0fa';sctx.beginPath();sctx.arc(a.x,a.y,a.r,0,7);sctx.fill()}sctx.globalAlpha=1;
+}
+function drawThreads(t){
+ const elapsed=revealed?(t-started)/1000:0,progress=clamp(elapsed/5.5,0,1);
+ const r=canvas.getBoundingClientRect();
+ ctx.clearRect(0,0,r.width,r.height);
+ if(!revealed)return;
+ ctx.save();ctx.globalCompositeOperation='screen';
+ for(const z of threads){const k=clamp((progress*5-z.delay)/1.1,0,1);if(k<=0)continue;ctx.globalAlpha=z.a*k;ctx.strokeStyle=`hsl(${z.h} 95% 78%)`;ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(z.x,z.y);ctx.quadraticCurveTo(z.x+z.dx*.5-2,z.y+z.dy*.5+2,z.x+z.dx*k,z.y+z.dy*k);ctx.stroke()}
+ ctx.restore();
+ if(progress>=1){name.classList.add('show');message.classList.add('show');status.textContent='A little piece of my universe, just for you. ❤️'}
+}
+function loop(t){raf=requestAnimationFrame(loop);if(t-last<33)return;last=t;drawSky(t);drawThreads(t)}
+function reveal(){if(!img.naturalWidth){status.textContent='Portrait is still loading. Please wait a moment.';return}revealed=true;started=performance.now();name.classList.remove('show');message.classList.remove('show');status.textContent='Here comes your little bit of magic…';}
+document.getElementById('reveal').addEventListener('click',reveal);
+document.getElementById('again').addEventListener('click',reveal);
+document.getElementById('love').addEventListener('click',()=>{
+ const layer=document.getElementById('heartsLayer');
+ for(let i=0;i<22;i++){const e=document.createElement('span');e.className='float-heart';e.textContent=['♥','♡','✦'][Math.floor(Math.random()*3)];e.style.left=rand(8,92)+'%';e.style.fontSize=rand(16,30)+'px';e.style.color=['#ffb8dc','#f6d7ff','#ffe5b5'][Math.floor(Math.random()*3)];e.style.setProperty('--drift',rand(-90,90)+'px');e.style.animationDelay=rand(0,.8)+'s';layer.appendChild(e);setTimeout(()=>e.remove(),6000)}
+ status.textContent='Sending a sky full of love… 💗';
+});
+let player=null,ready=false,playing=false;
+function buttonState(v){playing=v;document.getElementById('musicBtn').textContent=v?'Ⅱ Pause Heeriye':'♫ Play Heeriye'}
+window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{videoId:'RLzC55ai0eo',playerVars:{playsinline:1,rel:0},events:{onReady:()=>ready=true,onStateChange:e=>{if(e.data===1)buttonState(true);if(e.data===2||e.data===0)buttonState(false)},onError:()=>status.textContent='Music is unavailable right now. Please try again.'}})};
+const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';document.head.appendChild(api);
+document.getElementById('musicBtn').addEventListener('click',()=>{if(!ready||!player){status.textContent='Music is loading. Try again in a moment.';return}playing?player.pauseVideo():player.playVideo()});
+addEventListener('resize',size);size();if(img.complete&&img.naturalWidth)buildThreads();raf=requestAnimationFrame(loop);
 })();
 </script>
 </body>
