@@ -1,37 +1,114 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090817"><title>For Vani ❤️</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090817">
+<title>For Vani ❤️</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080817;color:#fff;font-family:Georgia,serif}canvas{position:fixed;inset:0;width:100%;height:100%;display:block}.top{position:fixed;top:18px;left:0;width:100%;text-align:center;pointer-events:none;text-shadow:0 0 22px #e88acb}.top .eyebrow{font:11px system-ui;letter-spacing:.34em;color:#e8c8f6}.top h1{font-size:clamp(23px,5vw,38px);font-weight:400;margin:8px 0;color:#ffe7f6}.bottom{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:0;width:100%;text-align:center;pointer-events:none}.name{font-size:clamp(44px,9vw,76px);font-style:italic;letter-spacing:.04em;color:#ffe3f5;text-shadow:0 0 8px #ff9bd8,0 0 24px #d66cff,0 0 48px #ff74c9;opacity:0;transition:opacity 2s}.sub{font:11px system-ui;letter-spacing:.18em;color:#e9d8f5;margin-top:2px;opacity:.85}.controls{position:fixed;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 82px);transform:translateX(-50%);display:flex;gap:9px;flex-wrap:wrap;justify-content:center;width:95%}button{border:1px solid #ffffff55;border-radius:30px;padding:11px 17px;background:#211832dd;color:#fff;font:13px system-ui;cursor:pointer;box-shadow:0 5px 22px #0008}button:active{transform:scale(.97)}.music{position:fixed;top:18px;right:14px}.music button{padding:9px 13px}.note{position:fixed;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 58px);width:100%;text-align:center;font:11px system-ui;color:#d9c5ec;pointer-events:none}.yt{position:fixed;width:1px;height:1px;opacity:.01;left:-10px;bottom:-10px;pointer-events:none}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080817;color:#fff;font-family:Georgia,serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.top{position:fixed;top:18px;left:0;width:100%;text-align:center;pointer-events:none;text-shadow:0 0 22px #e88acb}
+.eyebrow{font:11px system-ui;letter-spacing:.34em;color:#e8c8f6}
+h1{font-size:clamp(23px,5vw,38px);font-weight:400;margin:8px 0;color:#ffe7f6}
+.bottom{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:0;width:100%;text-align:center;pointer-events:none}
+.name{font-size:clamp(44px,9vw,76px);font-style:italic;letter-spacing:.04em;color:#ffe3f5;text-shadow:0 0 8px #ff9bd8,0 0 24px #d66cff;opacity:0;transition:opacity 2s}
+.sub{font:11px system-ui;letter-spacing:.18em;color:#e9d8f5;margin-top:2px;opacity:.85}
+.controls{position:fixed;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 82px);transform:translateX(-50%);display:flex;gap:9px;flex-wrap:wrap;justify-content:center;width:95%}
+button{border:1px solid #ffffff55;border-radius:30px;padding:11px 17px;background:#211832dd;color:#fff;font:13px system-ui;cursor:pointer}
+.music{position:fixed;top:18px;right:14px}.note{position:fixed;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 58px);width:100%;text-align:center;font:11px system-ui;color:#d9c5ec;pointer-events:none}
+.yt{position:fixed;width:1px;height:1px;opacity:.01;left:-10px;bottom:-10px;pointer-events:none}
 @media(max-height:650px){.top{top:8px}.controls{bottom:66px}.note{bottom:42px}.bottom{bottom:5px}.name{font-size:42px}}
-</style></head>
+</style>
+</head>
 <body>
 <canvas id="sky"></canvas>
 <div class="top"><div class="eyebrow">A LITTLE UNIVERSE, JUST FOR YOU</div><h1>For someone special ✨</h1></div>
-<div class="music"><button id="musicBtn" type="button" aria-pressed="false">♫ Play Heeriye</button></div>
+<div class="music"><button id="musicBtn">♫ Play Heeriye</button></div>
 <div class="note" id="note">A little magic is being made for you…</div>
 <div class="bottom"><div class="name" id="name">Vani</div><div class="sub">YOU MAKE MY WORLD MORE BEAUTIFUL</div></div>
 <div class="controls"><button id="replay">↻ Watch again</button><button id="hearts">♡ Send love</button></div>
-<iframe class="yt" id="yt" title="Heeriye official music video" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/RLzC55ai0eo?enablejsapi=1&playsinline=1&rel=0&origin=https%3A%2F%2Fwasekar-gaurav.github.io"></iframe>
-<img id="portrait" src="assets/vani.jpg" alt="Vani portrait" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-10px;top:-10px">
+<iframe class="yt" id="yt" title="Heeriye official music video" allow="autoplay; encrypted-media; picture-in-picture" src="https://www.youtube-nocookie.com/embed/RLzC55ai0eo?enablejsapi=1&playsinline=1&rel=0"></iframe>
+<img id="portrait" src="assets/vani.jpg" alt="" hidden>
 <script>
-(()=>{'use strict';const c=document.getElementById('sky'),x=c.getContext('2d'),photo=document.getElementById('portrait');let W,H,D,pts=[],threads=[],stars=[],clouds=[],hearts=[],start=performance.now(),revealed=false;
+(()=>{
+'use strict';
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d'),photo=document.getElementById('portrait');
+let W=0,H=0,D=1,stars=[],clouds=[],hearts=[],threads=[],start=performance.now(),lastFrame=0,photoReady=false;
 const rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function resize(){D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);stars=Array.from({length:130},()=>({x:Math.random()*W,y:Math.random()*H,r:rand(.4,1.6),p:rand(0,7)}));clouds=Array.from({length:9},(_,i)=>({x:i*W/7,y:H*.76+rand(-10,45),w:rand(110,240),h:rand(22,45),v:rand(.08,.23)}));if(photo.complete&&photo.naturalWidth)makeThreads();}
-function makeThreads(){let w=Math.min(W*.68,430),h=Math.min(H*.58,w*photo.naturalHeight/photo.naturalWidth),left=(W-w)/2,top=Math.max(82,(H-h)*.38);let off=document.createElement('canvas'),ow=180,oh=Math.round(180*photo.naturalHeight/photo.naturalWidth);off.width=ow;off.height=oh;let q=off.getContext('2d',{willReadFrequently:true});q.drawImage(photo,0,0,ow,oh);let data=q.getImageData(0,0,ow,oh).data;pts=[];for(let yy=2;yy<oh-2;yy+=2)for(let xx=2;xx<ow-2;xx+=2){let i=(yy*ow+xx)*4,lum=(data[i]+data[i+1]+data[i+2])/3;let edge=Math.abs(lum-(data[i-4]+data[i-3]+data[i-2])/3)+Math.abs(lum-(data[i-ow*4]+data[i-ow*4+1]+data[i-ow*4+2])/3);if(edge>18||lum<190){if(Math.random()<.92)pts.push({x:left+xx/ow*w,y:top+yy/oh*h,lum,edge,delay:rand(0,3.8)});}}
-// Fallback sampling guarantees a visible thread portrait even for bright photos.
-if(!pts.length){for(let yy=2;yy<oh-2;yy+=3)for(let xx=2;xx<ow-2;xx+=3){pts.push({x:left+xx/ow*w,y:top+yy/oh*h,lum:150,edge:30,delay:rand(0,3.8)});}}
-// Dense curved filaments, sampled from the portrait's facial and hair contours.
-threads=[];for(let i=0;i<Math.min(pts.length*1.25,5200);i++){let p=pts[Math.floor(Math.random()*pts.length)];let angle=rand(-1.1,1.1),len=rand(7,31);threads.push({x:p.x,y:p.y,dx:Math.cos(angle)*len,dy:Math.sin(angle)*len,delay:rand(0,5.7),hue:rand(285,345),alpha:rand(.25,.8)});}window.portraitBox={left,top,w,h};}
-photo.onload=()=>{makeThreads();document.getElementById('note').textContent='Watch your portrait appear, one glowing thread at a time…';};photo.onerror=()=>{document.getElementById('note').textContent='Photo not found. Please check that assets/vani.jpg is uploaded.';};function bg(t){let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#070817');g.addColorStop(.55,'#15102e');g.addColorStop(1,'#342047');x.fillStyle=g;x.fillRect(0,0,W,H);let glow=x.createRadialGradient(W*.5,H*.48,5,W*.5,H*.48,Math.max(W,H)*.6);glow.addColorStop(0,'#c35caa35');glow.addColorStop(1,'#08081700');x.fillStyle=glow;x.fillRect(0,0,W,H);for(let s of stars){x.globalAlpha=.3+.65*(.5+.5*Math.sin(t*.001+s.p));x.fillStyle='#fff1fa';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}x.globalAlpha=1;}
-function cloud(a){x.save();x.globalAlpha=.35;let g=x.createLinearGradient(0,a.y-a.h,0,a.y+a.h);g.addColorStop(0,'#b6a0d5aa');g.addColorStop(1,'#4c3d7200');x.fillStyle=g;x.beginPath();x.ellipse(a.x,a.y,a.w*.5,a.h*.5,0,0,7);x.ellipse(a.x-a.w*.2,a.y-a.h*.16,a.w*.28,a.h*.55,0,0,7);x.ellipse(a.x+a.w*.17,a.y-a.h*.18,a.w*.3,a.h*.6,0,0,7);x.fill();x.restore();a.x-=a.v;if(a.x<-a.w)a.x=W+a.w;}
-function drawPortrait(t){if(!window.portraitBox||!pts.length)return;let p=clamp((t-start)/10500,0,1),b=window.portraitBox;let base=clamp((p-.08)/.72,0,1);x.save();x.globalAlpha=.34*base;x.filter='blur(1.5px)';x.drawImage(photo,b.left,b.top,b.w,b.h);x.filter='none';x.restore();x.save();x.globalCompositeOperation='screen';for(let z of threads){let k=clamp((p*8-z.delay)/1.5,0,1);if(k<=0)continue;x.globalAlpha=z.alpha*k*.8;x.strokeStyle=`hsla(${z.hue},100%,76%,.9)`;x.lineWidth=.65;x.shadowColor=`hsla(${z.hue},100%,70%,.9)`;x.shadowBlur=4;x.beginPath();x.moveTo(z.x,z.y);x.quadraticCurveTo(z.x+z.dx*.5-4,z.y+z.dy*.5+5,z.x+z.dx*k,z.y+z.dy*k);x.stroke();}x.restore();if(p>.65){document.getElementById('name').style.opacity=1;document.getElementById('note').textContent='Made of stardust, colour and a little love ❤️';revealed=true;}else{document.getElementById('name').style.opacity=0;document.getElementById('note').textContent='Watch your portrait appear, one glowing thread at a time…';}}
-function cupid(t){let u=(t*.00016)%1,xx=W*(.12+u*.76),yy=H*.28+Math.sin(t*.0012)*H*.09;x.save();x.translate(xx,yy);x.rotate(Math.sin(t*.002)*.12);x.globalAlpha=.88;x.shadowColor='#ffb9e5';x.shadowBlur=14;x.fillStyle='#ffe1f3';x.font='25px Georgia';x.fillText('♡',-7,0);x.font='17px Georgia';x.fillText('➶',-18,10);x.restore();}
-function heart(t){for(let h of hearts){h.y-=h.v;h.x+=Math.sin(t*.002+h.p)*.35;h.life-=.006;x.globalAlpha=Math.max(0,h.life);x.fillStyle=h.color;x.font=`${h.size}px Georgia`;x.fillText('♥',h.x,h.y)}hearts=hearts.filter(h=>h.life>0);x.globalAlpha=1;}
-function frame(t){bg(t);clouds.forEach(cloud);cupid(t);drawPortrait(t);heart(t);requestAnimationFrame(frame)}
-function restart(){start=performance.now();revealed=false;document.getElementById('name').style.opacity=0;}document.getElementById('replay').onclick=restart;document.getElementById('hearts').onclick=()=>{for(let i=0;i<38;i++)hearts.push({x:rand(W*.25,W*.75),y:H*.7,v:rand(.7,2),p:rand(0,7),life:1,size:rand(13,27),color:['#ff9ecf','#ffd6ec','#d9b4ff'][Math.floor(Math.random()*3)]})};
-let musicPlaying=false;function sendYouTubeCommand(func){const f=document.getElementById('yt');if(f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:'command',func,args:[]}), 'https://www.youtube-nocookie.com');}document.getElementById('musicBtn').onclick=()=>{musicPlaying=!musicPlaying;sendYouTubeCommand(musicPlaying?'playVideo':'pauseVideo');const b=document.getElementById('musicBtn');b.textContent=musicPlaying?'Ⅱ Pause Heeriye':'♫ Play Heeriye';b.setAttribute('aria-pressed',String(musicPlaying));};addEventListener('resize',resize);resize();requestAnimationFrame(frame);
+function resize(){
+  D=Math.min(window.devicePixelRatio||1,1); W=innerWidth; H=innerHeight;
+  canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);ctx.setTransform(D,0,0,D,0,0);
+  stars=Array.from({length:85},()=>({x:Math.random()*W,y:Math.random()*H,r:rand(.5,1.5),p:rand(0,7)}));
+  clouds=Array.from({length:7},(_,i)=>({x:i*W/6,y:H*.78+rand(-12,35),w:rand(110,220),h:rand(20,40),v:rand(.05,.13)}));
+  if(photo.complete&&photo.naturalWidth)makeThreads();
+}
+function makeThreads(){
+  if(!photo.naturalWidth)return;
+  const boxW=Math.min(W*.62,360),boxH=Math.min(H*.46,boxW*photo.naturalHeight/photo.naturalWidth);
+  const left=(W-boxW)/2,top=Math.max(105,(H-boxH)*.38);
+  const off=document.createElement('canvas'),ow=120,oh=Math.max(1,Math.round(120*photo.naturalHeight/photo.naturalWidth));
+  off.width=ow;off.height=oh;
+  const q=off.getContext('2d',{willReadFrequently:true});q.drawImage(photo,0,0,ow,oh);
+  let data;try{data=q.getImageData(0,0,ow,oh).data;}catch(e){document.getElementById('note').textContent='Could not read portrait image.';return;}
+  const points=[];
+  for(let y=2;y<oh-2;y+=3)for(let x=2;x<ow-2;x+=3){
+    const i=(y*ow+x)*4,lum=(data[i]+data[i+1]+data[i+2])/3;
+    const l=(data[i-4]+data[i-3]+data[i-2])/3,t=(data[i-ow*4]+data[i-ow*4+1]+data[i-ow*4+2])/3;
+    const edge=Math.abs(lum-l)+Math.abs(lum-t);
+    if(edge>22||lum<135)points.push({x:left+x/ow*boxW,y:top+y/oh*boxH});
+  }
+  threads=[];
+  const count=Math.min(650,Math.max(180,points.length*2));
+  for(let i=0;i<count&&points.length;i++){
+    const p=points[Math.floor(Math.random()*points.length)],a=rand(-1.2,1.2),len=rand(5,22);
+    threads.push({x:p.x,y:p.y,dx:Math.cos(a)*len,dy:Math.sin(a)*len,delay:rand(0,4.8),hue:rand(285,345),alpha:rand(.35,.85)});
+  }
+  photoReady=threads.length>0;
+}
+photo.onload=makeThreads;
+photo.onerror=()=>{document.getElementById('note').textContent='Photo not found: check assets/vani.jpg';};
+function background(t){
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#070817');g.addColorStop(.55,'#15102e');g.addColorStop(1,'#342047');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const glow=ctx.createRadialGradient(W*.5,H*.48,5,W*.5,H*.48,Math.max(W,H)*.6);glow.addColorStop(0,'rgba(195,92,170,.18)');glow.addColorStop(1,'rgba(8,8,23,0)');
+  ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+  for(const s of stars){ctx.globalAlpha=.35+.55*(.5+.5*Math.sin(t*.001+s.p));ctx.fillStyle='#fff1fa';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}
+  ctx.globalAlpha=1;
+}
+function drawCloud(a){ctx.save();ctx.globalAlpha=.25;ctx.fillStyle='#a996c9';ctx.beginPath();ctx.ellipse(a.x,a.y,a.w*.5,a.h*.5,0,0,Math.PI*2);ctx.ellipse(a.x-a.w*.2,a.y-a.h*.16,a.w*.28,a.h*.55,0,0,Math.PI*2);ctx.ellipse(a.x+a.w*.17,a.y-a.h*.18,a.w*.3,a.h*.6,0,0,Math.PI*2);ctx.fill();ctx.restore();a.x-=a.v;if(a.x<-a.w)a.x=W+a.w;}
+function drawPortrait(t){
+  if(!photoReady)return;
+  const progress=clamp((t-start)/9000,0,1);
+  ctx.save();ctx.globalCompositeOperation='screen';
+  for(const z of threads){
+    const k=clamp((progress*7-z.delay)/1.5,0,1);if(k<=0)continue;
+    ctx.globalAlpha=z.alpha*k*.72;ctx.strokeStyle=`hsl(${z.hue} 95% 78%)`;ctx.lineWidth=.8;
+    ctx.beginPath();ctx.moveTo(z.x,z.y);ctx.quadraticCurveTo(z.x+z.dx*.5-3,z.y+z.dy*.5+3,z.x+z.dx*k,z.y+z.dy*k);ctx.stroke();
+  }
+  ctx.restore();
+  if(progress>.86){document.getElementById('name').style.opacity=1;document.getElementById('note').textContent='Made of stardust, colour and a little love ❤️';}
+  else document.getElementById('note').textContent='Watch your portrait appear, one glowing thread at a time…';
+}
+function animate(t){
+  requestAnimationFrame(animate);
+  if(t-lastFrame<33)return;lastFrame=t;
+  background(t);clouds.forEach(drawCloud);
+  ctx.save();ctx.globalAlpha=.9;ctx.fillStyle='#ffe1f3';ctx.font='25px Georgia';ctx.fillText('♡',W*(.12+((t*.00012)%1)*.76),H*.29+Math.sin(t*.001)*H*.08);ctx.restore();
+  drawPortrait(t);
+  for(const h of hearts){h.y-=h.v;h.x+=Math.sin(t*.002+h.p)*.3;h.life-=.008;ctx.globalAlpha=Math.max(0,h.life);ctx.fillStyle=h.color;ctx.font=`${h.size}px Georgia`;ctx.fillText('♥',h.x,h.y);}
+  hearts=hearts.filter(h=>h.life>0);ctx.globalAlpha=1;
+}
+document.getElementById('replay').onclick=()=>{start=performance.now();document.getElementById('name').style.opacity=0;};
+document.getElementById('hearts').onclick=()=>{for(let i=0;i<24;i++)hearts.push({x:rand(W*.25,W*.75),y:H*.72,v:rand(.6,1.5),p:rand(0,7),life:1,size:rand(13,25),color:['#ff9ecf','#ffd6ec','#d9b4ff'][Math.floor(Math.random()*3)]});};
+let playing=false;
+document.getElementById('musicBtn').onclick=()=>{
+  const frame=document.getElementById('yt');
+  frame.contentWindow.postMessage(JSON.stringify({event:'command',func:playing?'pauseVideo':'playVideo',args:[]}),'*');
+  playing=!playing;document.getElementById('musicBtn').textContent=playing?'Ⅱ Pause Heeriye':'♫ Play Heeriye';
+};
+addEventListener('resize',resize);resize();if(photo.complete&&photo.naturalWidth)makeThreads();requestAnimationFrame(animate);
 })();
-</script></body></html>
+</script>
+</body>
+</html>
